@@ -1,0 +1,42 @@
+:root {
+  /* Palette — Warm plaster, travertine, charcoal & product materials */
+  --bg-ivory: #f4f0e8;
+  --bg-stone: #eae4d9;
+  --bg-paper: #faf8f4;
+  --bg-atelier: #161514;
+  --bg-atelier-elevated: #201e1c;
+
+  --ink: #171615;
+  --ink-muted: #625d58;
+  --ink-subtle: #8b857e;
+  --ink-light: #f2ede5;
+  --ink-light-muted: #a69f96;
+
+  --border: rgba(23, 22, 21, 0.13);
+  --border-strong: rgba(23, 22, 21, 0.28);
+  --border-dark: rgba(242, 237, 229, 0.14);
+
+  /* Product-authentic accents */
+  --accent-cobalt: #1c3b6e;
+  --accent-taupe: #9e8770;
+  --accent-terracotta: #b55a49;
+  --accent-concrete: #8f8c86;
+  --accent-bronze: #8c6f47;
+  --accent-felt: #2f5755;
+
+  /* Layout & rhythm */
+  --container-max: 1520px;
+  --gutter: clamp(1.25rem, 3.2vw, 3.25rem);
+  --section-gap: clamp(4.5rem, 9vw, 8.5rem);
+  --radius-sharp: 0px;
+  --radius-micro: 2px;
+
+  /* Typography */
+  --font-sans: var(--font-display), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-editorial), "Newsreader", Georgia, serif;
+  --font-code: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Transitions */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tactile: cubic-bezier(0.25, 0.8, 0.25, 1);
+}

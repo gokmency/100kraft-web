@@ -1,0 +1,316 @@
+.heroSection {
+  position: relative;
+  min-height: 100svh;
+  padding-top: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-ivory);
+  border-bottom: 1px solid var(--border);
+  overflow: clip;
+}
+
+@media (min-width: 1024px) {
+  .heroSection {
+    padding-top: 5.5rem;
+  }
+}
+
+.heroInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  min-height: calc(100svh - 9.5rem);
+  padding-block: clamp(1rem, 2.5vh, 3rem);
+}
+
+@media (min-width: 1024px) {
+  .heroInner {
+    grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr);
+    gap: 2rem;
+  }
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brandSignature {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brandMarkHero {
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  color: var(--ink);
+}
+
+.headline {
+  font-family: var(--font-sans);
+  font-size: clamp(2.6rem, 6.4vw, 6.1rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.headlineLine {
+  display: block;
+}
+
+.subline {
+  margin-top: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.9vw, 1.65rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+.ctaRow {
+  margin-top: 1.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* 3D Stage */
+.stageWrap {
+  position: relative;
+  width: 100%;
+  height: clamp(310px, 44svh, 395px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .stageWrap {
+    height: clamp(500px, 74svh, 780px);
+  }
+}
+
+.canvasHost {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.fallbackPoster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: opacity 0.5s var(--ease-expo);
+}
+
+.fallbackPosterHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fallbackImg {
+  width: auto;
+  height: 92%;
+  max-width: 100%;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(23, 22, 21, 0.14);
+}
+
+.dragBadge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 5;
+  padding: 0.4rem 0.7rem;
+  background-color: rgba(244, 240, 232, 0.88);
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+/* Bottom Instrument Control Bar — Teenage Engineering tactile precision */
+.instrumentBar {
+  position: relative;
+  z-index: 5;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-paper);
+}
+
+.instrumentGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+  padding-block: 0.95rem;
+}
+
+.controlGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.modelSwitch {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-ivory);
+}
+
+.modelBtn {
+  padding: 0.48rem 0.9rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modelBtnActive {
+  background-color: var(--ink);
+  color: var(--ink-light);
+}
+
+.swatchRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatchBtn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(23, 22, 21, 0.25);
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.swatchBtn:hover {
+  transform: translateY(-2px);
+}
+
+.swatchBtnActive {
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 0 0 2px var(--bg-paper);
+}
+
+.explodeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.explodeBtnActive {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: var(--ink-light);
+}
+
+.specReadout {
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+}
+
+/* Bridge Transition: 3D Object -> Real Sunlit Photography */
+.bridgeSection {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  background-color: var(--bg-stone);
+  border-bottom: 1px solid var(--border);
+}
+
+.bridgeGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .bridgeGrid {
+    grid-template-columns: minmax(0, 6.2fr) minmax(0, 5.8fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+.bridgeMediaFrame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--bg-ivory);
+  aspect-ratio: 4 / 5;
+}
+
+.bridgeMediaImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.bridgeCaptionBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.85rem 1.1rem;
+  background: linear-gradient(to top, rgba(20, 19, 18, 0.72), transparent);
+  color: var(--ink-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bridgeTitle {
+  margin-top: 1rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 3.3vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.bridgeBody {
+  margin-top: 1.25rem;
+  font-size: 1.06rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+  max-width: 48ch;
+}
+
+.bridgeActions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}

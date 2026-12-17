@@ -1,0 +1,127 @@
+.section {
+  padding-block: var(--section-gap);
+  background-color: var(--bg-ivory);
+  border-bottom: 1px solid var(--border);
+}
+
+.accordionList {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--border-strong);
+}
+
+.row {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.rowTrigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  padding-block: clamp(1.25rem, 2.4vw, 1.85rem);
+  text-align: left;
+  transition: background-color 0.25s ease, padding-inline 0.25s var(--ease-expo);
+}
+
+@media (min-width: 900px) {
+  .rowTrigger {
+    grid-template-columns: 64px minmax(220px, 4fr) minmax(0, 6fr) auto;
+  }
+}
+
+.rowTrigger:hover {
+  background-color: var(--bg-paper);
+  padding-inline: 0.75rem;
+}
+
+.rowIndex {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.rowTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.rowTaglineDesktop {
+  display: none;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+}
+
+@media (min-width: 900px) {
+  .rowTaglineDesktop {
+    display: block;
+  }
+}
+
+.iconBox {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rowTrigger[aria-expanded="true"] .iconBox {
+  background-color: var(--ink);
+  color: var(--ink-light);
+}
+
+.rowBody {
+  padding: 0 0.75rem 2rem 3.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .rowBody {
+    padding: 0.25rem 1rem 2.25rem calc(64px + 1.75rem);
+    grid-template-columns: 6fr 4fr auto;
+    align-items: end;
+    gap: 2.5rem;
+  }
+}
+
+.rowDesc {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.62;
+  max-width: 56ch;
+}
+
+.metaCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.chip {
+  padding: 0.34rem 0.62rem;
+  background-color: var(--bg-stone);
+  border: 1px solid var(--border);
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+}
+
+.leadTimeVal {
+  margin-top: 0.3rem;
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  font-weight: 500;
+}

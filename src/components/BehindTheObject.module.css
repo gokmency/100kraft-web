@@ -1,0 +1,202 @@
+.section {
+  padding-block: var(--section-gap);
+  background-color: var(--bg-atelier);
+  color: var(--ink-light);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.stepsGrid {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .stepsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  .stepsGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-atelier-elevated);
+  border: 1px solid var(--border-dark);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.stepCard:hover {
+  border-color: rgba(242, 237, 229, 0.38);
+}
+
+.mediaWrap {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  background-color: #0e0d0c;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.stepImg,
+.stepVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-expo), opacity 0.35s ease;
+}
+
+.stepCard:hover .stepImg {
+  transform: scale(1.04);
+}
+
+.stepVideo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stepCard:hover .stepVideoActive {
+  opacity: 1;
+}
+
+.stepBadge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+  padding: 0.32rem 0.6rem;
+  background-color: rgba(22, 21, 20, 0.85);
+  border: 1px solid var(--border-dark);
+  color: var(--ink-light);
+}
+
+.reelPill {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.3rem 0.55rem;
+  background-color: rgba(22, 21, 20, 0.86);
+  border: 1px solid var(--border-dark);
+  font-family: var(--font-code);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-light);
+}
+
+.stepBody {
+  padding: 1.35rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.stepTitle {
+  font-family: var(--font-sans);
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-light);
+}
+
+.stepDesc {
+  font-size: 0.93rem;
+  line-height: 1.56;
+  color: var(--ink-light-muted);
+}
+
+.stepMat {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-dark);
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-taupe);
+}
+
+/* Studio Founders Strip */
+.foundersBand {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--border-dark);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .foundersBand {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+  }
+}
+
+.foundersLead {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink-light-muted);
+  max-width: 44ch;
+}
+
+.foundersList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 580px) {
+  .foundersList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.founderCard {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.1rem;
+  background-color: var(--bg-atelier-elevated);
+  border: 1px solid var(--border-dark);
+}
+
+.founderPortrait {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid var(--border-dark);
+  filter: grayscale(20%);
+  flex-shrink: 0;
+}
+
+.founderName {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ink-light);
+}
+
+.founderRole {
+  margin-top: 0.2rem;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-light-muted);
+}
